@@ -1,0 +1,10 @@
+@model StudentInput
+@{ ViewData["Title"]="Nuevo estudiante"; var courses=(List<Course>)ViewBag.Courses; }
+<h1>Registrar estudiante</h1><p>Los datos y los cursos se guardan en una única transacción.</p>
+<form asp-action="Create" method="post"><div asp-validation-summary="All" class="error"></div>
+<label asp-for="Name">Nombre completo</label><input asp-for="Name" required maxlength="100"/><span asp-validation-for="Name"></span>
+<label asp-for="DateOfBirth">Fecha de nacimiento</label><input asp-for="DateOfBirth" type="date" required/><span asp-validation-for="DateOfBirth"></span>
+<label asp-for="Email">Correo electrónico</label><input asp-for="Email" type="email" required maxlength="100"/><span asp-validation-for="Email"></span>
+<fieldset><legend>Cursos disponibles</legend>
+@foreach(var c in courses){<label class="course"><input type="checkbox" name="CourseIds" value="@c.Id" checked="@(Model.CourseIds.Contains(c.Id) ? "checked" : null)"/> <strong>@c.Name</strong> — @c.Credit créditos <small>@c.Description</small></label>}
+</fieldset><button type="submit">Guardar matrícula</button> <a asp-action="Index">Cancelar</a></form>

@@ -1,0 +1,17 @@
+using DSWI_T2_TITOURA.Data;
+using DSWI_T2_TITOURA.Services;
+using Microsoft.EntityFrameworkCore;
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddControllersWithViews();
+builder.Services.AddDbContext<SchoolContext>(o => o.UseSqlServer(builder.Configuration.GetConnectionString("School")));
+builder.Services.AddScoped<IStudentService, StudentService>();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+var app = builder.Build();
+app.UseStaticFiles();
+app.UseRouting();
+app.UseSwagger();
+app.UseSwaggerUI();
+app.MapControllers();
+app.MapControllerRoute(name: "default", pattern: "{controller=Students}/{action=Index}/{id?}");
+app.Run();

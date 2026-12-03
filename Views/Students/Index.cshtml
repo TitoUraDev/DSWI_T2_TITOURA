@@ -1,0 +1,9 @@
+@model List<Student>
+@{ ViewData["Title"]="Estudiantes"; }
+<h1>Estudiantes registrados</h1><p>Pregunta 01 · Matrícula y asignación de cursos</p>
+@if(TempData["Success"] is string message){<p class="success">@message</p>}
+<a class="button" asp-action="Create">+ Registrar estudiante</a>
+<table><thead><tr><th>ID</th><th>Nombre</th><th>Nacimiento</th><th>Correo</th><th>Cursos</th></tr></thead><tbody>
+@foreach(var s in Model){<tr><td>@s.Id</td><td>@s.Name</td><td>@s.DateOfBirth.ToString("dd/MM/yyyy")</td><td>@s.Email</td><td>@string.Join(", ",s.StudentCourses.Select(x=>x.Course.Name))</td></tr>}
+@if(Model.Count==0){<tr><td colspan="5">No hay estudiantes registrados.</td></tr>}
+</tbody></table>

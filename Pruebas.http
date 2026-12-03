@@ -1,0 +1,16 @@
+@base = http://localhost:5080
+GET {{base}}/api/courses
+###
+GET {{base}}/api/courses/1
+###
+POST {{base}}/api/courses
+Content-Type: application/json
+
+{"name":"Redes","credit":4,"description":"Fundamentos"}
+### Cambiar ID por el devuelto en POST
+PUT {{base}}/api/courses/4
+Content-Type: application/json
+
+{"name":"Redes II","credit":5,"description":"Actualizado"}
+###
+GET {{base}}/api/courses/999999
